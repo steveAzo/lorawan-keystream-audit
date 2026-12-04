@@ -1,0 +1,11 @@
+eligible pairs >= 600 s, equal length: 6653984 = 6501641 non-identical + 152343 identical (results/e21, fig_data.txt)
+addresses with related evidence at tau = 1e-6: 230
+family-wise 0.05, denominator non-identical (6501641): tau = 7.6904e-09; addresses retained 227 of 230
+family-wise 0.05, denominator all eligible (6653984): tau = 7.5143e-09; addresses retained 226 of 230
+family-wise 1e-06, denominator non-identical (6501641): tau = 1.5381e-13; addresses retained 218 of 230
+family-wise 1e-06, denominator all eligible (6653984): tau = 1.5029e-13; addresses retained 218 of 230
+
+flagged triples with FRMPayload: 190847; examined 187884; unresolved 2950; neither 13
+  neither: with unequal-length frames only ('unequal' > 0): 13; tested pairs m == 0: 13; any identical pair: 0; addresses: 5; confirmed among them: 0
+  frames per such triple: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3]
+  max identical gap (h) where present: [-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0]

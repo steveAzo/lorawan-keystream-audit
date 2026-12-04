@@ -365,8 +365,20 @@ def fig_airtime():
     save(fig, "fig_airtime")
 
 
+def fig_encryption_v2():
+    """Fig. 1 as redrawn on 2026-12-02 to match the revised figures (old TikZ version: fig_encryption)."""
+    import subprocess   # separate process: this module's rcParams (serif, bbox tight) must not leak into it
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig_encryption_v2.py")], check=True)
+
+
+def fig_blue():
+    """Figs. 4, 7 and B.1 in the style of the 2026-12-02 revision (old serif versions: fig_trace, fig_airtime)."""
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "figs_blue.py")], check=True)
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["encryption", "pipeline", "trace", "zscores", "concentration", "power", "airtime"]   # sensitivity: Table 5 holds it
+    which = sys.argv[1:] or ["encryption_v2", "pipeline", "blue", "zscores", "concentration", "power"]   # sensitivity: Table 5 holds it
     for w in which:
         r = globals()["fig_" + w]()
         if r is not None: print(w, r)

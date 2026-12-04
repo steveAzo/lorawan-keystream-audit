@@ -1,0 +1,47 @@
+<mxGraphModel dx="1000" dy="700" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="680" pageHeight="500" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- main pipeline -->
+    <mxCell id="rec" value="Receptions: CRC-valid data uplinks, one row per gateway&lt;br&gt;&lt;b&gt;8,056,486&lt;/b&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F3F2EE;strokeColor=#8A8984;fontFamily=Times New Roman;fontSize=13;spacing=6;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="380" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="frm" value="Frames: same PHY payload, each reception within 60 s of the previous one; a copy heard only by new gateways within 6 h is merged (1,190 copies)&lt;br&gt;&lt;b&gt;5,231,941 frames&lt;/b&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F3F2EE;strokeColor=#8A8984;fontFamily=Times New Roman;fontSize=13;spacing=6;" vertex="1" parent="1">
+      <mxGeometry x="0" y="75" width="380" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="ctr" value="Counter test: a (DevAddr, FCnt, size) triple with two frames at least 10 min apart&lt;br&gt;&lt;b&gt;190,886 triples on 1,222 addresses&lt;/b&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#52514E;fontFamily=Times New Roman;fontSize=13;spacing=6;" vertex="1" parent="1">
+      <mxGeometry x="0" y="172" width="380" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="cip" value="Ciphertext test on each pair of equal FRMPayload length:&lt;br&gt;related if Pr[Bin(8&lt;i&gt;n&lt;/i&gt;, ½) ≤ &lt;i&gt;k&lt;/i&gt;] &amp;lt; 10&lt;sup&gt;−6&lt;/sup&gt;, or identical at least 6 h apart&lt;br&gt;&lt;b&gt;187,884 triples with a testable pair&lt;/b&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#DBE8F8;strokeColor=#2A78D6;fontFamily=Times New Roman;fontSize=13;spacing=6;" vertex="1" parent="1">
+      <mxGeometry x="0" y="255" width="380" height="78" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="endArrow=block;endFill=1;html=1;strokeColor=#52514E;" edge="1" parent="1" source="rec" target="frm"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e2" style="endArrow=block;endFill=1;html=1;strokeColor=#52514E;" edge="1" parent="1" source="frm" target="ctr"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e3" style="endArrow=block;endFill=1;html=1;strokeColor=#52514E;" edge="1" parent="1" source="ctr" target="cip"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <!-- outcomes -->
+    <mxCell id="o1" value="&lt;b&gt;Confirmed&lt;/b&gt;&lt;br&gt;45,207 triples&lt;br&gt;&lt;b&gt;236 addresses&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2A78D6;strokeWidth=2;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="0" y="375" width="115" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="o2" value="Only unrelated pairs&lt;br&gt;142,677 triples" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8A8984;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="132" y="375" width="115" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="o3" value="Unresolved: only identical, under 6 h&lt;br&gt;2,950 triples&lt;br&gt;36 further addresses" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8A8984;fontFamily=Times New Roman;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="265" y="375" width="115" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="eo1" style="endArrow=block;endFill=1;html=1;strokeColor=#52514E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cip" target="o1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="eo2" style="endArrow=block;endFill=1;html=1;strokeColor=#52514E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cip" target="o2"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="eo3" style="endArrow=block;endFill=1;html=1;strokeColor=#52514E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cip" target="o3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <!-- side boxes -->
+    <mxCell id="ctl" value="&lt;b&gt;Controls&lt;/b&gt;: pairs that cannot share a keystream&lt;br&gt;• different addresses, same FCnt and size&lt;br&gt;• one address, different counters&lt;br&gt;• one address, adjacent counters&lt;br&gt;0 related pairs in every control" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EB6834;dashed=1;fontFamily=Times New Roman;fontSize=12;align=left;verticalAlign=top;spacing=7;" vertex="1" parent="1">
+      <mxGeometry x="410" y="75" width="235" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="val" value="&lt;b&gt;Validation&lt;/b&gt;: reuse that must be found&lt;br&gt;• detection power by payload length&lt;br&gt;• synthetic fleet with known truth&lt;br&gt;• Brno devices whose MICs verify under a published default key&lt;br&gt;• mutation test of the pipeline" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1BAF7A;dashed=1;fontFamily=Times New Roman;fontSize=12;align=left;verticalAlign=top;spacing=7;" vertex="1" parent="1">
+      <mxGeometry x="410" y="245" width="235" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="ectl" style="endArrow=block;endFill=1;html=1;strokeColor=#EB6834;dashed=1;exitX=0;exitY=1;entryX=1;entryY=0;" edge="1" parent="1" source="ctl" target="cip"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="eval" style="endArrow=block;endFill=1;html=1;strokeColor=#1BAF7A;dashed=1;exitX=0;exitY=0.25;entryX=1;entryY=0.5;" edge="1" parent="1" source="val" target="cip"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>
